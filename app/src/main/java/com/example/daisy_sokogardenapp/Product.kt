@@ -5,5 +5,5 @@ data class Product(
     val product_name: String,
     val product_description: String?,
     val product_cost: Int,
-    val product_photo: String?
+    val product_image: String?
 )

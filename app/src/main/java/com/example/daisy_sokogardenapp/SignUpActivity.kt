@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
 import android.widget.TextView
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -26,13 +27,13 @@ class SignUpActivity : AppCompatActivity() {
 
         // variables for our views
 
-        val usernameEditText : EditText = findViewById(R.id.username)
-        val emailEditText : EditText = findViewById(R.id.email)
-        val phoneEditText : EditText = findViewById(R.id.phone)
-        val passwordEditText : EditText = findViewById(R.id.password)
+        val usernameEditText: EditText = findViewById(R.id.username)
+        val emailEditText: EditText = findViewById(R.id.email)
+        val phoneEditText: EditText = findViewById(R.id.phone)
+        val passwordEditText: EditText = findViewById(R.id.password)
 
-        val signupBtn : Button = findViewById(R.id.signup_btn)
-        val signinText : TextView = findViewById(R.id.signin_txt)
+        val signupBtn: Button = findViewById(R.id.signup_btn)
+        val signinText: TextView = findViewById(R.id.signin_txt)
 
         //intent go to signin activity
         signinText.setOnClickListener {
@@ -52,19 +53,22 @@ class SignUpActivity : AppCompatActivity() {
             val password = passwordEditText.text.toString()
 
             // add data to userdata or container
-            userData.put("username",username)
-            userData.put("email",email)
-            userData.put("phone", phone)
-            userData.put("password", password)
+            if (username != "" && email != "" && phone != "" && password != "") {
+                userData.put("username", username)
+                userData.put("email", email)
+                userData.put("phone", phone)
+                userData.put("password", password)
 
-            // api signup endpoint
+                // api signup endpoint
 
-            val api = "https://kmuturi.alwaysdata.net/api/signup"
+                val api = "https://kmuturi.alwaysdata.net/api/signup"
 
-            val helper = ApiHelper(applicationContext)
-            helper.post(api,userData)
+                val helper = ApiHelper(applicationContext)
+                helper.post(api, userData)
 
-
+            } else {
+                Toast.makeText(applicationContext, "Please fill out the form", Toast.LENGTH_SHORT)
+            }
         }
     }
 }

@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
 import android.widget.TextView
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -45,16 +46,21 @@ class SignInActivity : AppCompatActivity() {
             val email = emailEditText.text.toString()
             val password = passwordEditText.text.toString()
 
-            // add email and password to user data
-            userData.put("email",email)
-            userData.put("password", password)
 
-            //api signIn endpoint
-            val api = "https://kmuturi.alwaysdata.net/api/signin"
-            // send data to api
-            val helper = ApiHelper(applicationContext)
-            helper.post_login(api, userData)
+            if(email !="" && password !=""){
+                // add email and password to user data
+                userData.put("email",email)
+                userData.put("password", password)
 
+                //api signIn endpoint
+                val api = "https://kmuturi.alwaysdata.net/api/signin"
+                // send data to api
+                val helper = ApiHelper(applicationContext)
+                helper.post_login(api, userData)
+
+            }else{
+                Toast.makeText(applicationContext,"please fill out the form completely", Toast.LENGTH_SHORT)
+            }
         }
     }
 }

@@ -25,6 +25,54 @@
             android:textSize="30sp"
             android:background="@drawable/shape1"/>
 
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/aboutTxt"
+            android:textColor="@color/white"
+            android:textSize="22sp"
+            android:padding="10dp"
+            android:textAlignment="center"
+            android:textStyle="bold"
+            android:text="Welcome to our eCommerce app, a simple and user friendly platform designed to make online shopping easy and accessible for everyone.Users can quickly sign up to create account, securely sign in, and browse a wide rangeof products with detaileddescription and images.Our seamless checkout process alow customers to pay conviently using M-Pesa"/>
+
+            <Button
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/listenBtn"
+                android:textColor="@color/white"
+                android:text="Listen to text"
+                android:backgroundTint="@color/black"
+                android:padding="15dp"
+                android:textSize="25sp"
+                android:layout_margin="20dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/speechTxt"
+            android:textColor="@color/white"
+            android:textSize="22sp"
+            android:padding="10dp"
+            android:textAlignment="center"
+            android:textStyle="bold"
+            android:layout_margin="10dp"
+            android:text="Text will appear here..."/>
+
+        <Button
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/speakBtn"
+            android:textColor="@color/white"
+            android:text="Tap to text"
+            android:backgroundTint="@color/black"
+            android:padding="15dp"
+            android:textSize="22sp"
+            android:layout_margin="20dp"
+            android:textStyle="bold"/>
+
+
+
     </LinearLayout>
 
 </ScrollView>
